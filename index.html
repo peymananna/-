@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بزرگداشت حافظ | فال و بازی حدس بیت</title>
+  <meta name="description" content="سایت بزرگداشت حافظ با قابلیت فال گرفتن و بازی حدس ادامه‌ی ابیات حافظ.">
+  <meta name="theme-color" content="#0e1a1a">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header hero" role="banner">
+    <div class="container">
+      <h1>بزرگداشت حافظ</h1>
+      <p class="subtitle">با تشکر از اعضای انجمن ادبی</p>
+      <nav class="top-nav" aria-label="ناوبری داخلی">
+        <a href="#tribute">یادبود</a>
+        <a href="#fal">فال</a>
+        <a href="#game">بازی</a>
+        <a href="#gallery">گالری</a>
+        <a href="#about">آشنایی</a>
+      </nav>
+      <div class="audio-controls">
+        <button id="audioToggleBtn" class="secondary" aria-controls="hafez-audio" aria-pressed="false">پخش آهنگ</button>
+        <audio id="hafez-audio" preload="metadata">
+          <source src="MohammadReza Shajarian - Avaz Dashti Hafez (320).mp3" type="audio/mpeg">
+        </audio>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" role="main">
+    <section id="tribute" class="section" aria-labelledby="tribute-title">
+      <h2 id="tribute-title">یادبود و زندگی‌نامه کوتاه</h2>
+      <p>
+        خواجه شمس‌الدین محمد حافظ شیرازی، غزلسرای بزرگ سده هشتم هجری، به‌عنوان لسان‌الغیب
+        شناخته می‌شود. شعر او آمیزه‌ای است از عرفان، عشق و نکته‌سنجی‌های زبانی که قرن‌هاست
+        الهام‌بخش فارسی‌زبانان است.
+      </p>
+      <figure class="hero-figure">
+        <img src="Unknown-2.jpeg" alt="طرحی از حافظ یا معماری شیراز" loading="lazy">
+      </figure>
+      <blockquote class="distich" aria-label="بیتی از حافظ">
+        الا یا ایها الساقی ادر کأساً و ناولها / که عشق آسان نمود اول ولی افتاد مشکل‌ها
+      </blockquote>
+    </section>
+
+    <section id="fal" class="section" aria-labelledby="fal-title">
+      <h2 id="fal-title">فال حافظ</h2>
+      <p class="hint">چشمانت را ببند، نیتی کن و بر دکمه زیر بزن.</p>
+      <button id="drawFalBtn" class="primary" aria-controls="fal-result">فال بگیر</button>
+      <div id="fal-result" class="card" role="region" aria-live="polite" aria-atomic="true">
+        <p class="poem" id="fal-poem">هنوز فالی نگرفته‌ای.</p>
+        <p class="reference" id="fal-ref"></p>
+        <p class="interpretation" id="fal-interpretation"></p>
+        <div class="actions">
+          <button id="anotherFalBtn" class="ghost">فال دیگر</button>
+          <button id="copyFalBtn" class="ghost">کپی فال</button>
+          <a id="shareFalLink" class="ghost" href="#" target="_blank" rel="noopener">اشتراک</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="game" class="section" aria-labelledby="game-title">
+      <h2 id="game-title">بازی حدس ادامه‌ی بیت</h2>
+      <div class="game-panel card" role="region">
+        <div class="game-status">
+          <span>امتیاز: <strong id="score">0</strong></span>
+          <span>دور: <strong id="round">1</strong> / <strong id="roundsTotal">5</strong></span>
+        </div>
+        <p id="game-couplet" class="poem">برای شروع دکمه زیر را بزن.</p>
+        <div id="options" class="options" role="listbox" aria-label="گزینه‌ها"></div>
+        <div class="game-actions">
+          <button id="startGameBtn" class="primary">شروع بازی</button>
+          <button id="nextRoundBtn" class="secondary" disabled>دور بعد</button>
+        </div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="gallery" class="section" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">تصاویر</h2>
+      <div class="gallery-grid captions">
+        <figure>
+          <img src="Unknown.jpeg" alt="فضایی الهام‌گرفته از شیراز" loading="lazy">
+          <figcaption>
+            <strong>شرح:</strong> پیوند میان طبیعت و شعر.
+            <span class="cap-poem">«صبا به لطف بگو آن غزال رعنا را...»</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="Unknown-1.jpeg" alt="نقش و نگار ایرانی" loading="lazy">
+          <figcaption>
+            <strong>شرح:</strong> ظرافت نقش‌ها و موسیقی کلام.
+            <span class="cap-poem">«به می سجاده رنگین کن گرت پیر مُغان گوید...»</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="Unknown-3.jpeg" alt="صبحدم شیراز" loading="lazy">
+          <figcaption>
+            <strong>شرح:</strong> امید و آغاز دوباره.
+            <span class="cap-poem">«دوش دیدم که ملایک در میخانه زدند...»</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="Unknown-4.jpeg" alt="کاشی کاری" loading="lazy">
+          <figcaption>
+            <strong>شرح:</strong> هماهنگی هندسه و شعر.
+            <span class="cap-poem">«در ازل پرتو حسنت ز تجلی دم زد...»</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title">
+      <h2 id="about-title">آشنایی با حافظ</h2>
+      <div class="about-card card">
+        <p>
+          حافظ شیرازی (حدود ۷۲۷–۷۹۲ق) از نامدارترین غزلسرایان فارسی است. دیوان او به زبان
+          رمز و ایهام مشهور است و نزد ایرانیان جایگاه فال و تفأل دارد.
+        </p>
+        <div class="timeline">
+          <div class="t-item"><span class="t-year">سده ۸ هجری</span><span>زادروز و آموزش علوم دینی و ادبی در شیراز</span></div>
+          <div class="t-item"><span class="t-year">میانسالی</span><span>شهرت در غزل‌سرایی و لقب لسان‌الغیب</span></div>
+          <div class="t-item"><span class="t-year">پایان عمر</span><span>دفن در باغ مصلی شیراز (امروز حافظیه)</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <small>© ۱۴۰۴ بزرگداشت حافظ — ساخته‌شده توسط پیمان  با عشق به شعر فارسی</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

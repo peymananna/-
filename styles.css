@@ -1,0 +1,213 @@
+:root {
+  --bg: #0e1a1a; /* سبز تیره الهام از فیروزه-لاجورد */
+  --panel: #121b1f;
+  --text: #e9e9ee;
+  --muted: #b7b7c3;
+  --primary: #7cc0b5; /* فیروزه */
+  --primary-700: #63a79c;
+  --accent: #d0a15f; /* طلایی */
+  --danger: #ef4444;
+  --card: #121a1f;
+  --border: #1f2a30;
+  --tile-1: rgba(124,192,181,0.25);
+  --tile-2: rgba(208,161,95,0.28);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Vazirmatn", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 800px at 80% -10%, #0f2022, var(--bg));
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site-header {
+  padding: 48px 0 24px;
+  background: linear-gradient(180deg, rgba(124,192,181,0.18), transparent);
+  border-bottom: 1px solid var(--border);
+}
+h1 { margin: 0 0 8px; font-weight: 800; letter-spacing: -0.5px; }
+.subtitle { margin: 0; color: var(--muted); }
+
+/* هِرو مینیمال با تصویر پس‌زمینه */
+.hero {
+  background-image: url('Unknown-2.jpeg');
+  background-size: cover;
+  background-position: center 30%;
+  position: relative;
+}
+.hero::after{
+  content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,26,26,.65), rgba(14,26,26,.85));
+}
+.hero .container{ position:relative; z-index:1; }
+.top-nav { display:flex; gap: 16px; margin-top: 12px; }
+.top-nav a { color: var(--text); text-decoration:none; opacity:.9; padding: 6px 8px; border-radius: 10px; }
+.top-nav a:hover { text-decoration: underline; }
+
+h1 { margin: 0 0 8px; font-weight: 800; letter-spacing: -0.5px; }
+.subtitle { margin: 0; color: var(--muted); }
+
+.skip-link { color: var(--primary); margin-inline-end: 12px; text-decoration: none; }
+.skip-link:hover { text-decoration: underline; }
+
+main { padding: 32px 0 64px; display: grid; gap: 40px; }
+.
+.section { padding: 16px 0; }
+
+section h2 { margin-top: 0; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px; /* افزایش گردی گوشه‌ها */
+  padding: 16px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+}
+
+/* حاشیه کاشی‌کاری الهام از نقوش هندسی */
+.tile-border {
+  position: relative;
+  isolation: isolate;
+}
+.tile-border::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background:
+    linear-gradient(45deg, var(--tile-1), transparent 40%),
+    linear-gradient(-45deg, var(--tile-2), transparent 40%),
+    radial-gradient(closest-side, transparent 78%, var(--border) 80%, transparent 82%),
+    radial-gradient(closest-side, transparent 78%, var(--border) 80%, transparent 82%);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  border-radius: 18px;
+  padding: 2px;
+  z-index: -1;
+}
+
+.distich, .poem { font-weight: 400; font-size: 1.05rem; }
+.distich { border-inline-start: 4px solid var(--primary); padding-inline-start: 12px; }
+
+.primary, .secondary, .ghost {
+  appearance: none;
+  border: 1px solid var(--border);
+  padding: 12px 18px;
+  border-radius: 18px; /* گردتر */
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform .02s ease, background .2s ease, border-color .2s ease;
+  min-height: 44px; /* تاچ تارگت مناسب موبایل */
+}
+.primary { background: var(--primary); border-color: transparent; color: #0d0c12; font-weight: 700; }
+.primary:hover { background: var(--primary-700); }
+.secondary { background: #22232a; }
+.ghost { background: transparent; }
+.primary:active, .secondary:active, .ghost:active { transform: translateY(1px); }
+
+#fal .actions { display: flex; gap: 8px; margin-top: 8px; }
+#fal-result { margin-top: 12px; }
+.reference { color: var(--muted); margin: 8px 0 0; }
+.interpretation { color: var(--muted); margin: 8px 0 0; font-size: .95rem; }
+.audio-controls{ display:flex; align-items:center; gap:8px; margin-top: 12px; }
+
+.game-panel { display: grid; gap: 12px; }
+.game-status { display: flex; gap: 16px; color: var(--muted); }
+.options { display: grid; gap: 8px; grid-template-columns: 1fr; }
+.options button { text-align: right; }
+.game-actions { display: flex; gap: 8px; }
+.feedback { min-height: 1.25rem; }
+.ok { color: var(--accent); }
+.bad { color: var(--danger); }
+
+/* گالری مینیمال */
+.gallery-grid{
+  display:grid; gap:8px; grid-template-columns: 1fr 1fr; margin-top: 8px;
+}
+.gallery-grid img{
+  width:100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 18px; border:1px solid var(--border);
+}
+.gallery-grid.captions figure{ margin:0; }
+.gallery-grid.captions figcaption{ font-size:.9rem; color:var(--muted); margin-top:6px; }
+.cap-poem{ display:block; color:var(--text); margin-top:4px; }
+
+.site-footer {
+  padding: 24px 0 48px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+  background: linear-gradient(0deg, rgba(124,192,181,0.12), transparent);
+}
+
+@media (min-width: 720px) {
+  main { gap: 56px; }
+  .options { grid-template-columns: 1fr 1fr; }
+  .gallery-grid{ grid-template-columns: repeat(4, 1fr); }
+}
+
+/* آرک تزیینی هدر */
+.motif-arch { position: relative; }
+.arch-decoration { display:none; }
+.site-header .container { position: relative; }
+
+/* بهینه‌سازی موبایل */
+@media (max-width: 420px) {
+  h1 { font-size: 1.6rem; }
+  .subtitle { font-size: .95rem; }
+  main { padding: 20px 0 40px; gap: 28px; }
+  .card { border-radius: 20px; padding: 14px; }
+  .primary, .secondary, .ghost { padding: 12px 16px; border-radius: 16px; }
+  .options { gap: 10px; }
+  .container { padding: 0 14px; }
+  .top-nav { gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .top-nav a { white-space: nowrap; }
+  .gallery-grid{ grid-template-columns: 1fr 1fr; }
+  .gallery-grid img{ border-radius: 16px; }
+  .game-actions { flex-direction: column; }
+  .primary, .secondary { width: 100%; }
+  .card { box-shadow: 0 8px 18px rgba(0,0,0,0.2); }
+}
+
+@media (max-width: 360px) {
+  h1 { font-size: 1.45rem; }
+  .subtitle { font-size: .9rem; }
+  .gallery-grid{ grid-template-columns: 1fr; }
+}
+
+/* درباره حافظ */
+.about-card{ display:grid; gap:12px; }
+.timeline{ display:grid; gap:8px; }
+.t-item{ display:flex; gap:10px; align-items:flex-start; }
+.t-year{ min-width: 100px; color: var(--accent); font-weight:600; }
+
+/* ترجیحات کاهش حرکت */
+@media (prefers-reduced-motion: reduce) {
+  .primary, .secondary, .ghost { transition: none; }
+}
+
+/* فوکوس‌پذیری واضح */
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+/* کتاب دیوان و انیمیشن ورق‌زدن */
+/* حذف استایل‌های کتاب و انیمیشن */
+
